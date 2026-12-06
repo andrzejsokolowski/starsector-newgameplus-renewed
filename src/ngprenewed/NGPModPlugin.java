@@ -21,6 +21,7 @@ public class NGPModPlugin extends BaseModPlugin {
         Feats.load();
         ngprenewed.perks.Perks.showInSecondInCommand();
         Rewards.load();
+        WipeSwitch.register();
         try {
             // Achievements - Renewed 0.5.0 and later: "+N career points" under every achievement.
             Achievements.addRewardText(new ngprenewed.feats.PointsLine());

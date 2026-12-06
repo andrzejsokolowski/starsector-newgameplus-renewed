@@ -30,6 +30,13 @@ build when a .skill file names a class of this mod that was not compiled (the ga
 - `Career` - lifetime career points in `saves/common/ngp_renewed/career.json`. Never spent. Per save:
   highest level paid, points earned, fraction carried. `pay()` applies Rule Book - Renewed's multiplier
   from sector memory `$rbr_ngpMultiplier` (float, default 1).
+- `WipeSwitch` - the LunaLib switch `ngp_wipeProgress` "Wipe all progress" (1.1.0, NGP-32). LunaLib has no
+  button field, so it is a switch the mod turns off again: it writes `false` to
+  `saves/common/LunaSettings/ngp_renewed.json` and calls `SettingsCreator.refresh`, and wipes only once
+  LunaLib reads it as off (else it would wipe at every start). `Career.wipe()` deletes career.json, as on a
+  fresh install: a loaded save pays its levels again and achievements still done in Achievements - Renewed
+  pay again (its own switch wipes those). Saves keep points spent and items bought. Runs from the listener
+  (main menu or campaign) and once at startup.
 - `SaveState` - per save, a plain map in sector persistent data `ngp_renewed_state`: save id,
   points spent (the budget is `Career.total()` minus that, so points earned in this game count at once:
   0.7.5, Andrzej saw 0 to spend with 167 career points; `budgetBase` is still written but unused), purchases per item, delivery bay cargo, the Ledger entity.

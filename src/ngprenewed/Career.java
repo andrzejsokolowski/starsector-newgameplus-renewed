@@ -54,6 +54,21 @@ public final class Career {
         data = null;
     }
 
+    /**
+     * Forgets the whole career: points earned, levels paid per save, feats and achievements paid. The file
+     * is deleted, as if the mod had just been installed (the LunaLib switch "Wipe all progress").
+     */
+    public static void wipe() {
+        try {
+            if (Global.getSettings().fileExistsInCommon(FILE)) Global.getSettings().deleteTextFileFromCommon(FILE);
+        } catch (Exception e) {
+            log.error("New Game Plus - Renewed: could not delete " + FILE + "; writing an empty one.", e);
+        }
+        data = new JSONObject();
+        if (Global.getSettings().fileExistsInCommon(FILE)) save();
+        log.info("New Game Plus - Renewed: career wiped.");
+    }
+
     private static void save() {
         try {
             data().put("version", 1);

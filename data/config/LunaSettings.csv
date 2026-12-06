@@ -4,3 +4,5 @@ ngp_bonusPoints,Extra career points,Int,0,,"Added to the career points you have 
 ngp_pointsPerLevel,Points per level,Int,1,,"Career points paid for every level you gain, in any save. Each save pays each level once. Levels bought in the store pay nothing.",0,100,
 ngp_header_store,Store Header,Header,Store,,,,,
 ngp_costMult,Store price multiplier,Double,1.0,,"Every store price is multiplied by this, then rounded. 1.0 keeps the listed prices, 0.5 halves them, 2.0 doubles them.",0.0,10.0,
+ngp_header_progress,Progress Header,Header,Progress,,,,,
+ngp_wipeProgress,Wipe all progress,Boolean,false,,"Turn this on and press Save to set your career points to zero and forget everything you were paid for: levels, feats and achievements, in all saves. This cannot be undone. A save you load pays again for its levels, and achievements still done in Achievements - Renewed pay again: wipe its progress too to start from zero. The Extra career points setting is not changed. The switch turns itself off again, which the menu shows the next time it opens.",,,

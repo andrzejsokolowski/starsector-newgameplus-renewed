@@ -29,6 +29,16 @@ public final class Settings {
         }
     }
 
+    /** The "Wipe all progress" switch is on (see {@link WipeSwitch}). */
+    public static boolean wipeRequested() {
+        try {
+            Boolean value = LunaSettings.getBoolean(MOD_ID, WipeSwitch.KEY);
+            return value != null && value;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     public static double costMult() {
         try {
             Double value = LunaSettings.getDouble(MOD_ID, "ngp_costMult");
