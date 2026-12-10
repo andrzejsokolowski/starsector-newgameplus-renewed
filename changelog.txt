@@ -1,3 +1,6 @@
+Version 1.1.1 (2026-12-10)
+- Now lists Starsector 0.98.5a-RC10 as its game version.
+
 Version 1.1.0 (2026-12-06)
 - New LunaLib setting "Wipe all progress": turn it on and press Save to set your career points to zero and forget every level, feat and achievement you were paid for, in all saves. It turns itself off again.
 
