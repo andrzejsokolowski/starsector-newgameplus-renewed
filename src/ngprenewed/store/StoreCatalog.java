@@ -10,7 +10,9 @@ import com.fs.starfarer.api.campaign.econ.CommoditySpecAPI;
 import com.fs.starfarer.api.characters.SkillSpecAPI;
 import com.fs.starfarer.api.combat.WeaponAPI.AIHints;
 import com.fs.starfarer.api.combat.WeaponAPI.WeaponType;
+import com.fs.starfarer.api.loading.FighterWingSpecAPI;
 import com.fs.starfarer.api.loading.WeaponSpecAPI;
+import achievementsrenewed.api.Achievements;
 import ngprenewed.Settings;
 import org.apache.log4j.Logger;
 import org.json.JSONArray;
@@ -223,6 +225,26 @@ public final class StoreCatalog {
                 return null;
             }
             if (icon.isEmpty()) icon = spec.getSpriteName();
+        } else if ("ship".equals(kind)) {
+            if (!variantExists(target)) {
+                log.warn("New Game Plus - Renewed: store item " + id + " names unknown ship variant " + target);
+                return null;
+            }
+            if (icon.isEmpty()) icon = Global.getSettings().getVariant(target).getHullSpec().getSpriteName();
+        } else if ("weapon".equals(kind)) {
+            WeaponSpecAPI spec = weaponSpec(target);
+            if (spec == null) {
+                log.warn("New Game Plus - Renewed: store item " + id + " names unknown weapon " + target);
+                return null;
+            }
+            if (icon.isEmpty()) icon = spec.getTurretSpriteName();
+        } else if ("fighter".equals(kind)) {
+            FighterWingSpecAPI spec = wingSpec(target);
+            if (spec == null) {
+                log.warn("New Game Plus - Renewed: store item " + id + " names unknown fighter wing " + target);
+                return null;
+            }
+            if (icon.isEmpty() && spec.getVariant() != null) icon = spec.getVariant().getHullSpec().getSpriteName();
         }
         if (icon.isEmpty()) icon = DEFAULT_ICON;
         // Art that no game file names is never loaded by the game itself.
@@ -236,7 +258,42 @@ public final class StoreCatalog {
         String name = text(row, "name");
         return new StoreItem(id, text(row, "tab"), name.isEmpty() ? id : name, text(row, "description"),
                 Math.max(0, number(row, "cost", 0)), number(row, "stock", -1), kind, target,
-                Math.max(1, number(row, "amount", 1)), icon);
+                Math.max(1, number(row, "amount", 1)), icon, text(row, "requiresAchievement"));
+    }
+
+    /**
+     * Whether the item shows in the store now (1.2.0): an item with requiresAchievement shows only once one of
+     * those Achievements - Renewed achievements is done in the profile, so another mod can sell a prize only
+     * after the player has won it in any save (Gladiator Society - Renewed).
+     */
+    static boolean visible(StoreItem item) {
+        if (item.requiresAchievement.isEmpty()) return true;
+        for (String id : item.requiresAchievement.split("\\|")) {
+            String achievement = id.trim();
+            if (achievement.isEmpty()) continue;
+            try {
+                if (Achievements.isDone(achievement)) return true;
+            } catch (Throwable t) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    private static boolean variantExists(String id) {
+        try {
+            return id != null && !id.isEmpty() && Global.getSettings().doesVariantExist(id);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private static FighterWingSpecAPI wingSpec(String id) {
+        try {
+            return Global.getSettings().getFighterWingSpec(id);
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     /**
@@ -347,14 +404,20 @@ public final class StoreCatalog {
         }
     }
 
+    /** The tabs that have at least one item showing now. */
     public static List<String> tabs() {
-        return Collections.unmodifiableList(tabs);
+        List<String> result = new ArrayList<>();
+        for (String tab : tabs) {
+            if (!itemsIn(tab).isEmpty()) result.add(tab);
+        }
+        return Collections.unmodifiableList(result);
     }
 
+    /** The items of a tab that show now (see {@link #visible}). */
     public static List<StoreItem> itemsIn(String tab) {
         List<StoreItem> result = new ArrayList<>();
         for (StoreItem item : items) {
-            if (item.tab.equals(tab)) result.add(item);
+            if (item.tab.equals(tab) && visible(item)) result.add(item);
         }
         return result;
     }

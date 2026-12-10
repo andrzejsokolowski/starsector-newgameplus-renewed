@@ -3,13 +3,16 @@
 These instructions apply to this repository, including when it is opened without the parent mod workspace.
 The workspace `AGENTS.md` one folder up still governs releases, packaging, Git identity and communication.
 
-## Notion
+## Venolio
 
-Tasks, history and test lists: the **New Game Plus - Renewed board** in Andrzej's Notion, under
-**Starsector mods** (`collection://7476da3a-5800-4de4-a36c-4a13c7ba0857`). Ticket ids start with NGP.
-Read the board with `notion-query-data-sources` mode `view` on `view://41320ca7-5d20-81eb-b035-000ceab4a4b8`.
-The design and every decision Andrzej made: Claude Information page "New Game Plus - Renewed: design"
-(`41320ca75d2081f480a5c920fc677241`). Sister mod: Rule Book - Renewed (board RBR).
+Tasks, history and test lists: the **New Game Plus - Renewed board** in the author's Venolio app
+(space Local files, page Starsector mods), database `30c08ae7-bd7d-4a2f-883b-5648ca84a0cc`. Ticket
+ids start with NGP. The design and every decision the author made: Claude Information page "New Game
+Plus - Renewed: design" (`d9360167-4aa0-4cfb-b67b-5ce26b7e026c`). Sister mod: Rule Book - Renewed
+(board RBR). Venolio shows no ticket numbers yet, so find a ticket by its title. Read the board with
+`query_database` on the database id above, and open a ticket with `fetch` or `get_page`. Notion is
+no longer used (since 2026-12-08). The Venolio tools (`mcp__venolio__*`) are deferred: load them
+with ToolSearch first.
 
 ## Licence and clean room
 
@@ -43,7 +46,12 @@ build when a .skill file names a class of this mod that was not compiled (the ga
 - `CampaignScript` (transient, real-time 1 s) - pays levels (`LevelTracker`) and places the Ledger
   (`LedgerSpawner`) once no dialog is open.
 - `data/campaign/ngp_store_items.csv` - every store item. Kinds: story_points, skill_points, levels,
-  credits, commodity, special_item, perk (a hidden player skill). `stock` -1 = no limit per game.
+  credits, commodity, special_item, perk (a hidden player skill), and since 1.2.0 ship (target = a variant id;
+  the ships join the fleet at once, they cannot wait in the delivery bay), weapon and fighter (target = a
+  weapon or wing id; to the delivery bay). `stock` -1 = no limit per game. Column `requiresAchievement` (1.2.0,
+  for Gladiator Society - Renewed's tab): an Achievements - Renewed id, `a|b` = either; the item shows only once
+  it is done in the profile (`StoreCatalog.visible`), and `StoreCatalog.tabs()` lists only tabs with an item
+  showing. Other mods' rows merge by id (Gladiator Society - Renewed ships `gsr_store_*` rows in its own CSV).
   The Armory tab (kind weapon_pack, one per faction) is built in code from the loaded factions, not the CSV.
   Every colony item (an id in `ItemEffectsRepo.ITEM_EFFECTS` or tag `colony_item`: vanilla, AoTD Tenebrian,
   UAF Auroran...) is added to Rare by `StoreCatalog.addColonyItems` on every game load, 1 per game, price

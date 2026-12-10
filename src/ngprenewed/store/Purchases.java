@@ -4,6 +4,8 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CargoAPI;
 import com.fs.starfarer.api.campaign.SpecialItemData;
 import com.fs.starfarer.api.characters.MutableCharacterStatsAPI;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
+import com.fs.starfarer.api.fleet.FleetMemberType;
 import com.fs.starfarer.api.plugins.LevelupPlugin;
 import ngprenewed.Career;
 import ngprenewed.LevelTracker;
@@ -88,6 +90,22 @@ public final class Purchases {
             case "weapon_pack":
                 for (String weaponId : StoreCatalog.packWeapons(item.target)) bay.addWeapons(weaponId, item.amount);
                 bay.sort();
+                break;
+            case "weapon":
+                bay.addWeapons(item.target, item.amount);
+                bay.sort();
+                break;
+            case "fighter":
+                bay.addFighters(item.target, item.amount);
+                bay.sort();
+                break;
+            case "ship":
+                // Ships cannot wait in the delivery bay's cargo: they join the fleet at once.
+                for (int i = 0; i < item.amount; i++) {
+                    FleetMemberAPI member = Global.getFactory().createFleetMember(FleetMemberType.SHIP, item.target);
+                    member.getRepairTracker().setCR(member.getRepairTracker().getMaxCR());
+                    Global.getSector().getPlayerFleet().getFleetData().addFleetMember(member);
+                }
                 break;
             case "perk":
                 grantPerk(item.target);

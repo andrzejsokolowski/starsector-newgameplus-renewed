@@ -1,3 +1,6 @@
+Version 1.2.0 (2026-12-10)
+- The store can now sell ships, single weapons and fighter wings, and can show an item only after an achievement is done. Gladiator Society - Renewed uses this for its Gladiator Society tab: a prize appears there once you have won it in the arena in any campaign.
+
 Version 1.1.1 (2026-12-10)
 - Now lists Starsector 0.98.5a-RC10 as its game version.
 
