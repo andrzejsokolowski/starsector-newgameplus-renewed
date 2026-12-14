@@ -96,9 +96,13 @@ build when a .skill file names a class of this mod that was not compiled (the ga
   Each row is as tall as its description needs (measured in a panel never shown), at least 84.
   `delegate()` is a separate object so advance runs once a frame.
 - `ships/` - the Shipyard items (special items with a right-click dialog). S-mod slots and stat boosts
-  are variant tags read by the permanent hull mod `ngp_ledger_refit`; extra OP is the permanent hull
-  mod `ngp_ledger_rails` with negative OP cost. `SaveState` records each ship's work by member id and
-  `ShipItems.sync` puts it back if a refit drops it.
+  are variant tags read by the permanent hull mod `ngp_ledger_refit`; extra OP is the hull mod
+  `ngp_ledger_rails` (`ExtraOpHullMod`) with negative OP cost. It must be a NORMAL hull mod (`addMod`), never
+  a permanent one: the game skips the OP cost of permanent and built-in hull mods
+  (`HullVariantSpec.computeHullModOPCost`), so up to 1.2.0 it gave no OP (1.2.1, player report). Its
+  `canBeAddedOrRemovedNow` is false, which the refit screen, Strip and autofit all respect. `SaveState` records
+  each ship's work by member id and `ShipItems.sync` puts it back if a refit drops it (and turns a permanent
+  copy into a normal one).
 - `perks/` - perks (Perks tab), hidden `npc_only` skills on the player under the aptitude `ngp_perks`
   (aptitude_data.csv, skill `aptitude_ngp_perks`). `StoragePerk` plus the classes in `Perks`. With
   Second-in-Command enabled, `Perks.showInSecondInCommand` removes `npc_only` at load so SiC lists them on

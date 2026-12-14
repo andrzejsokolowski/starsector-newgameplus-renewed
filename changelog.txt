@@ -1,3 +1,6 @@
+Version 1.2.1 (2026-12-14)
+- Fixed: the Extra ordnance points item added its hull mod but no ordnance points. The ship now gets 2 / 6 / 15 / 40 more points to spend by hull size, shown as a negative cost on the Extra Ordnance Points hull mod.
+
 Version 1.2.0 (2026-12-10)
 - The store can now sell ships, single weapons and fighter wings, and can show an item only after an achievement is done. Gladiator Society - Renewed uses this for its Gladiator Society tab: a prize appears there once you have won it in the arena in any campaign.
 

@@ -2,6 +2,7 @@ package ngprenewed.ships;
 
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
+import com.fs.starfarer.api.combat.ShipAPI.HullSize;
 import com.fs.starfarer.api.combat.ShipHullSpecAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
@@ -23,8 +24,9 @@ import java.util.Set;
  * The four ship items sold in the Shipyard tab, and what they do to a ship.
  *
  * <p>Extra S-mod slots and stat boosts are variant tags read by the permanent hull mod
- * {@link LedgerRefitHullMod}. Extra ordnance points are a second permanent hull mod whose OP cost is
- * negative. D-mod removal changes the ship at once and leaves nothing behind. Every change is also
+ * {@link LedgerRefitHullMod}. Extra ordnance points are the hull mod {@link ExtraOpHullMod}, whose OP cost
+ * is negative: a normal hull mod that cannot be removed, because the game never counts the OP cost of a
+ * permanent one. D-mod removal changes the ship at once and leaves nothing behind. Every change is also
  * written to the save ({@link SaveState#shipRecord}), and {@link #sync} puts back anything a refit or
  * another mod took off a ship in the player's fleet.</p>
  */
@@ -72,6 +74,22 @@ public final class ShipItems {
             if (boost != null) result.add(boost);
         }
         return result;
+    }
+
+    /** Ordnance points Extra Ordnance Points gives a ship of this size (2 / 6 / 15 / 40). */
+    public static int extraOp(HullSize size) {
+        return -Global.getSettings().getHullModSpec(OP_MOD).getCostFor(size);
+    }
+
+    /** True if the ship has Extra Ordnance Points and its OP count: on the ship, and not as a permanent mod. */
+    private static boolean hasCountedExtraOp(ShipVariantAPI variant) {
+        return variant.getHullMods().contains(OP_MOD) && !variant.getPermaMods().contains(OP_MOD);
+    }
+
+    /** Puts Extra Ordnance Points on the ship as a normal hull mod, so its OP count. */
+    private static void fitExtraOp(ShipVariantAPI variant) {
+        if (variant.getPermaMods().contains(OP_MOD)) variant.removePermaMod(OP_MOD);
+        variant.addMod(OP_MOD);
     }
 
     public static List<Boost> boostsLeft(FleetMemberAPI member) {
@@ -169,7 +187,7 @@ public final class ShipItems {
                 break;
             }
             case EXTRA_OP:
-                variant.addPermaMod(OP_MOD, false);
+                fitExtraOp(variant);
                 if (record != null) record.put("extraOp", Boolean.TRUE);
                 break;
             default:
@@ -255,7 +273,7 @@ public final class ShipItems {
             Boost boost = boostByName(name);
             if (boost != null && !have.contains(boost)) return true;
         }
-        return Boolean.TRUE.equals(record.get("extraOp")) && !variant.getPermaMods().contains(OP_MOD);
+        return Boolean.TRUE.equals(record.get("extraOp")) && !hasCountedExtraOp(variant);
     }
 
     private static void repair(ShipVariantAPI variant, Map<String, Object> record) {
@@ -266,7 +284,7 @@ public final class ShipItems {
             if (boost != null) variant.addTag(boost.tag());
         }
         if (slots > 0 || !boostNames(record).isEmpty()) variant.addPermaMod(REFIT_MOD, false);
-        if (Boolean.TRUE.equals(record.get("extraOp"))) variant.addPermaMod(OP_MOD, false);
+        if (Boolean.TRUE.equals(record.get("extraOp"))) fitExtraOp(variant);
     }
 
     private static Boost boostByName(String name) {

@@ -167,7 +167,7 @@ public class ShipItemDialog implements InteractionDialogPlugin {
             case ShipItems.STAT_TUNING:
                 return boost == null ? "tuned." : boost.label + " " + boost.amount + ".";
             case ShipItems.EXTRA_OP:
-                return "extra ordnance points.";
+                return "+" + ShipItems.extraOp(picked.getHullSpec().getHullSize()) + " ordnance points.";
             default:
                 return "done.";
         }
