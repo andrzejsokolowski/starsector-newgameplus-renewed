@@ -10,8 +10,12 @@ import com.fs.starfarer.api.plugins.LevelupPlugin;
 import ngprenewed.Career;
 import ngprenewed.LevelTracker;
 import ngprenewed.SaveState;
+import ngprenewed.compat.CrabShackBridge;
+import ngprenewed.compat.GamblingDenBridge;
 import ngprenewed.compat.PeerlessBridge;
 import ngprenewed.compat.PeerlessRenewedBridge;
+import ngprenewed.compat.ShipMasteryBridge;
+import ngprenewed.compat.UafBridge;
 import org.apache.log4j.Logger;
 
 /** Checks and carries out one purchase. */
@@ -32,6 +36,10 @@ public final class Purchases {
         }
         if ("perk".equals(item.kind) && Global.getSector().getPlayerStats().getSkillLevel(item.target) > 0) {
             return "Already yours";
+        }
+        if ("fishing_level".equals(item.kind) && CrabShackBridge.atMaxLevel()) return "Already at the top";
+        if ("mastery_xp".equals(item.kind) && Global.getSector().getPlayerFleet().getFlagship() == null) {
+            return "No flagship";
         }
         return null;
     }
@@ -109,6 +117,18 @@ public final class Purchases {
                 break;
             case "perk":
                 grantPerk(item.target);
+                break;
+            case "fishing_level":
+                CrabShackBridge.addLevels(item.amount);
+                break;
+            case "uaf_coins":
+                UafBridge.addCoins(item.amount);
+                break;
+            case "gambling_tokens":
+                GamblingDenBridge.addTokens(item.amount);
+                break;
+            case "mastery_xp":
+                ShipMasteryBridge.addXp(Global.getSector().getPlayerFleet().getFlagship().getHullSpec(), item.amount);
                 break;
             case "peerless_point":
                 // Peerless Skills - Renewed (0.9.2) when it is on, else the original Peerless Skills.

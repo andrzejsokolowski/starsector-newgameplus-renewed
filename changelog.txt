@@ -1,3 +1,13 @@
+Version 1.3.0 (2026-12-26)
+- New Mod Integration tab in the store. Each item shows only when its mod is on:
+- Crab Shack: fishing levels, up to level 10.
+- United Aurora Federation: Confectionery Coins.
+- Gambling Den: tokens.
+- Ship Mastery System: mastery XP for your flagship's ship type.
+- Ashes of The Domain - Vaults of Knowledge: Research Databanks.
+- Industrial Evolution: Relic Components.
+- Exiled Sector: Nanite Feedstock and Augmentation Nanoswarms.
+
 Version 1.2.1 (2026-12-14)
 - Fixed: the Extra ordnance points item added its hull mod but no ordnance points. The ship now gets 2 / 6 / 15 / 40 more points to spend by hull size, shown as a negative cost on the Extra Ordnance Points hull mod.
 

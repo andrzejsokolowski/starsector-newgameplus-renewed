@@ -51,6 +51,11 @@ next to your starting fleet. Spend your career points there on a head start.
 - **Armory:** one weapon pack per faction, two of every weapon that faction knows, 20 points each.
   Modded factions get their own packs, and blueprints a faction learns during the game are included.
   Weapons the game never sells or drops are left out.
+- **Mod Integration:** rewards for other mods, each shown only when its mod is on. Crab Shack: fishing
+  level +1 (4 points, up to level 10). United Aurora Federation: 1000 or 5000 Confectionery Coins (4 / 18).
+  Gambling Den: 100 or 500 tokens (3 / 12). Ship Mastery System: 500 mastery XP for your flagship's ship type
+  (6). Ashes of The Domain - Vaults of Knowledge: 10 Research Databanks (8). Industrial Evolution: 100 Relic
+  Components (4). Exiled Sector: 100 Nanite Feedstock (4) or 10 Augmentation Nanoswarms (4).
 - **Other mods:** an Arc Sustainer with Sephira Conclave (16 points) and a Peerless point with Peerless
   Skills (20 points), 1 per game each. They only appear when that mod is installed.
 

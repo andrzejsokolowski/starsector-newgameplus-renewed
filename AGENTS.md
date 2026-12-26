@@ -63,6 +63,12 @@ build when a .skill file names a class of this mod that was not compiled (the ga
   (`PeerlessData.addPoints`), else `compat/PeerlessBridge` (the original Peerless Skills; its jar is gone, so
   `stubs/` holds a compile-only copy of its API, never packaged). requiresMod `a|b` = either mod. Cargo goes to the delivery bay and
   reaches the player through a loot screen (never straight into cargo).
+- Tab Mod Integration (1.3.0): CSV rows `mod_*`, each with `requiresMod`. Kinds fishing_level
+  (`compat/CrabShackBridge`, player memory `$cs_playerFishingLevel`, cap 10), uaf_coins (`UafBridge`,
+  `KeycardManager.addPoints`), gambling_tokens (`GamblingDenBridge`, `TokenBank`), mastery_xp
+  (`ShipMasteryBridge`, the flagship's hull type) apply at once; the rest are commodity / special_item rows.
+  The author picked the list on 2026-12-26 and turned down Exotica Technologies, Vulpoids and From Zero's Fractal
+  Fragments. These rows use the other mods' own art, so `checkReleaseFiles` skips their icon paths.
 - `feats/Feats` - `data/campaign/ngp_feats.csv` (id, name, points, requiresMod, memory sector|player,
   flag, check flag|equals|skill, value). Flag may join keys with & (all) or | (any). getBoolean also
   reads the text "true" that rules.csv stores. Paid once per PROFILE: `Career.payFeat` marks `feats.<id>` in career.json in the same write.

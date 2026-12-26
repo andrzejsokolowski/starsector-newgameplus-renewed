@@ -34,6 +34,9 @@ dependencies {
     // Achievements - Renewed checks and lists the feats. Built next door, or found among the installed mods.
     compileOnly files('../Achievements - Renewed/jars/AchievementsRenewed.jar')
     compileOnly fileTree(dir: "${starsectorPath}/mods", include: '**/AchievementsRenewed.jar')
+    // Mod Integration tab (optional mods): Gambling Den, United Aurora Federation, Ship Mastery System.
+    compileOnly files('../Gambling Den/jars/GamblingDen.jar')
+    compileOnly fileTree(dir: "${starsectorPath}/mods", include: ['**/GamblingDen.jar', '**/UAF.jar', '**/ShipMasterySystem.jar'])
 }
 
 jar {
@@ -138,7 +141,12 @@ tasks.register('checkReleaseFiles') {
         def core = file("${starsectorPath}/starsector-core")
         def artRef = ~/graphics\/[A-Za-z0-9_\-\/. ]+?\.(png|jpg|webp)/
         fileTree(projectDir) { include 'data/**', 'src/**/*.java' }.each { f ->
-            (f.getText('UTF-8') =~ artRef).each { match ->
+            def text = f.getText('UTF-8')
+            // A store row that requires another mod may use that mod's own art: the game reads every mod's files
+            // as one folder, and the row only loads when the mod is on.
+            if (f.name == 'ngp_store_items.csv')
+                text = text.readLines().findAll { !it.contains(',Mod Integration,') }.join('\n')
+            (text =~ artRef).each { match ->
                 def path = match[0]
                 if (!file(path).isFile() && !new File(core, path).isFile())
                     problems << "${projectDir.toPath().relativize(f.toPath())} names missing art ${path}"
@@ -178,7 +186,8 @@ tasks.register('checkReleaseFiles') {
             cells
         }
         // Every store item must use a kind the code knows and a tab that exists.
-        def kinds = ['story_points', 'skill_points', 'levels', 'credits', 'commodity', 'special_item', 'perk', 'peerless_point']
+        def kinds = ['story_points', 'skill_points', 'levels', 'credits', 'commodity', 'special_item', 'perk', 'peerless_point',
+                     'fishing_level', 'uaf_coins', 'gambling_tokens', 'mastery_xp']
         def lines = file('data/campaign/ngp_store_items.csv').readLines('UTF-8').findAll { it.trim() && !it.startsWith('#') }
         def header = lines[0].split(',')*.trim()
         def kindCol = header.indexOf('kind')
