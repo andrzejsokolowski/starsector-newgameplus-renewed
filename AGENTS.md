@@ -65,10 +65,13 @@ build when a .skill file names a class of this mod that was not compiled (the ga
   reaches the player through a loot screen (never straight into cargo).
 - Tab Mod Integration (1.3.0): CSV rows `mod_*`, each with `requiresMod`. Kinds fishing_level
   (`compat/CrabShackBridge`, player memory `$cs_playerFishingLevel`, cap 10), uaf_coins (`UafBridge`,
-  `KeycardManager.addPoints`), gambling_tokens (`GamblingDenBridge`, `TokenBank`), mastery_xp
-  (`ShipMasteryBridge`, the flagship's hull type) apply at once; the rest are commodity / special_item rows.
+  `KeycardManager.addPoints`), gambling_tokens (`GamblingDenBridge`, `TokenBank`)
+  apply at once; the rest are commodity / special_item rows. A special_item target may carry the item's data after a
+  colon: `sms_construct:sms_PlayerCreated_` is Ship Mastery System's blank construct (1.4.0; it replaced a kind that
+  gave XP to the flagship, which the author called convoluted), `rat_artifact:<id>` a Random Assortment of Things artifact. Special items are added
+  one at a time: Crab Shack's Loot Box picks its prize per stack, so a stack of 3 would hold 3 of the same.
   The author picked the list on 2026-12-26 and turned down Exotica Technologies, Vulpoids and From Zero's Fractal
-  Fragments. These rows use the other mods' own art, so `checkReleaseFiles` skips their icon paths.
+  Fragments, and had the two Exiled Sector rows removed on 2026-12-27, the day the author added the Pocket I.C.B.M, Mindjack, Loot Boxes and three artifacts. These rows use the other mods' own art, so `checkReleaseFiles` skips their icon paths.
 - `feats/Feats` - `data/campaign/ngp_feats.csv` (id, name, points, requiresMod, memory sector|player,
   flag, check flag|equals|skill, value). Flag may join keys with & (all) or | (any). getBoolean also
   reads the text "true" that rules.csv stores. Paid once per PROFILE: `Career.payFeat` marks `feats.<id>` in career.json in the same write.

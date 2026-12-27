@@ -106,7 +106,7 @@ public final class StoreCatalog {
         for (java.util.Iterator<StoreItem> it = items.iterator(); it.hasNext(); ) {
             StoreItem item = it.next();
             if (item.id.startsWith(COLONY_PREFIX)) it.remove();
-            else if ("special_item".equals(item.kind)) sold.add(item.target);
+            else if ("special_item".equals(item.kind)) sold.add(item.specialId());
         }
         Set<String> effects;
         try {
@@ -212,7 +212,7 @@ public final class StoreCatalog {
             }
             if (icon.isEmpty()) icon = spec.getIconName();
         } else if ("special_item".equals(kind)) {
-            SpecialItemSpecAPI spec = specialSpec(target);
+            SpecialItemSpecAPI spec = specialSpec(StoreItem.specialId(target));
             if (spec == null) {
                 log.warn("New Game Plus - Renewed: store item " + id + " names unknown special item " + target);
                 return null;

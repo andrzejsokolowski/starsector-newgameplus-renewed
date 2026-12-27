@@ -34,9 +34,9 @@ dependencies {
     // Achievements - Renewed checks and lists the feats. Built next door, or found among the installed mods.
     compileOnly files('../Achievements - Renewed/jars/AchievementsRenewed.jar')
     compileOnly fileTree(dir: "${starsectorPath}/mods", include: '**/AchievementsRenewed.jar')
-    // Mod Integration tab (optional mods): Gambling Den, United Aurora Federation, Ship Mastery System.
+    // Mod Integration tab (optional mods): Gambling Den, United Aurora Federation.
     compileOnly files('../Gambling Den/jars/GamblingDen.jar')
-    compileOnly fileTree(dir: "${starsectorPath}/mods", include: ['**/GamblingDen.jar', '**/UAF.jar', '**/ShipMasterySystem.jar'])
+    compileOnly fileTree(dir: "${starsectorPath}/mods", include: ['**/GamblingDen.jar', '**/UAF.jar'])
 }
 
 jar {
@@ -187,7 +187,7 @@ tasks.register('checkReleaseFiles') {
         }
         // Every store item must use a kind the code knows and a tab that exists.
         def kinds = ['story_points', 'skill_points', 'levels', 'credits', 'commodity', 'special_item', 'perk', 'peerless_point',
-                     'fishing_level', 'uaf_coins', 'gambling_tokens', 'mastery_xp']
+                     'fishing_level', 'uaf_coins', 'gambling_tokens']
         def lines = file('data/campaign/ngp_store_items.csv').readLines('UTF-8').findAll { it.trim() && !it.startsWith('#') }
         def header = lines[0].split(',')*.trim()
         def kindCol = header.indexOf('kind')

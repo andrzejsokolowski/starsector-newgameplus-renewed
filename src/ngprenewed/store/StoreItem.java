@@ -44,4 +44,20 @@ public final class StoreItem {
     public boolean limited() {
         return stock >= 0;
     }
+
+    /** A special item's target is its id, or "id:data" for an item that needs data to work (1.4.0). */
+    static String specialId(String target) {
+        int colon = target.indexOf(':');
+        return colon < 0 ? target : target.substring(0, colon);
+    }
+
+    public String specialId() {
+        return specialId(target);
+    }
+
+    /** The data after the colon, or null when the target is only an id. */
+    public String specialData() {
+        int colon = target.indexOf(':');
+        return colon < 0 ? null : target.substring(colon + 1);
+    }
 }

@@ -14,7 +14,6 @@ import ngprenewed.compat.CrabShackBridge;
 import ngprenewed.compat.GamblingDenBridge;
 import ngprenewed.compat.PeerlessBridge;
 import ngprenewed.compat.PeerlessRenewedBridge;
-import ngprenewed.compat.ShipMasteryBridge;
 import ngprenewed.compat.UafBridge;
 import org.apache.log4j.Logger;
 
@@ -38,9 +37,6 @@ public final class Purchases {
             return "Already yours";
         }
         if ("fishing_level".equals(item.kind) && CrabShackBridge.atMaxLevel()) return "Already at the top";
-        if ("mastery_xp".equals(item.kind) && Global.getSector().getPlayerFleet().getFlagship() == null) {
-            return "No flagship";
-        }
         return null;
     }
 
@@ -92,7 +88,10 @@ public final class Purchases {
                 bay.sort();
                 break;
             case "special_item":
-                bay.addSpecial(new SpecialItemData(item.target, null), item.amount);
+                // One at a time: Crab Shack's Loot Box picks its prize per stack, so a stack of 3 would hold 3 of the same.
+                for (int i = 0; i < item.amount; i++) {
+                    bay.addSpecial(new SpecialItemData(item.specialId(), item.specialData()), 1);
+                }
                 bay.sort();
                 break;
             case "weapon_pack":
@@ -126,9 +125,6 @@ public final class Purchases {
                 break;
             case "gambling_tokens":
                 GamblingDenBridge.addTokens(item.amount);
-                break;
-            case "mastery_xp":
-                ShipMasteryBridge.addXp(Global.getSector().getPlayerFleet().getFlagship().getHullSpec(), item.amount);
                 break;
             case "peerless_point":
                 // Peerless Skills - Renewed (0.9.2) when it is on, else the original Peerless Skills.
