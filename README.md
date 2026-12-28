@@ -52,7 +52,7 @@ next to your starting fleet. Spend your career points there on a head start.
   Modded factions get their own packs, and blueprints a faction learns during the game are included.
   Weapons the game never sells or drops are left out.
 - **Mod Integration:** rewards for other mods, each shown only when its mod is on. Crab Shack: fishing
-  level +1 (4 points, up to level 10), a Pocket I.C.B.M (20) and a Mindjack (15), 1 per game each, and 3 Loot Boxes (8).
+  level +1 (4 points, up to level 10), a Pocket I.C.B.M (20) and a Mindjack (15), 1 per game each, and 3 Loot Boxes (20, 2 per game).
   United Aurora Federation: 1000 or 5000 Confectionery Coins (4 / 18).
   Gambling Den: 100 or 500 tokens (3 / 12). Ship Mastery System: 5 Blank Knowledge Constructs
   (6). Ashes of The Domain - Vaults of Knowledge: 10 Research Databanks (30). Industrial Evolution: 100 Relic

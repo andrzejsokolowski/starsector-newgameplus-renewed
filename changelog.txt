@@ -1,3 +1,6 @@
+Version 1.4.1 (2026-12-28)
+- Mod Integration tab: 3 Loot Boxes (Crab Shack) now cost 20 points instead of 8 and can be bought 2 times per game. A box can hold a cruiser or a capital ship.
+
 Version 1.4.0 (2026-12-27)
 - Mod Integration tab, new items for Crab Shack: Pocket I.C.B.M (20 points), Mindjack (15 points) and 3 Loot Boxes (8 points).
 - Mod Integration tab, new items for Random Assortment of Things: the Computational Matrix (30 points), Hyperenergetic Generator (30 points) and Miniature Forge (25 points) artifacts.

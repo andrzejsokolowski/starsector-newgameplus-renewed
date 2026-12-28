@@ -45,7 +45,7 @@ perk_fighter_range,NG+ Fighter Perks,Fighter Range,+20% fighter engagement range
 mod_fishing_level,Mod Integration,Fishing level,Crab Shack: +1 fishing level.,4,10,crabshack,fishing_level,,1,graphics/icons/fish/cs_fishingCatalogue.png,
 mod_pocket_icbm,Mod Integration,Pocket I.C.B.M,Crab Shack: hull mod item. Missiles are fired in threes. -33% missile damage.,20,1,crabshack,special_item,cs_pocketICBM,1,,
 mod_mindjack,Mod Integration,Mindjack,Crab Shack: takes one skill from an AI core and destroys the core. The skill can then be given to an officer.,15,1,crabshack,special_item,cs_mindJack,1,,
-mod_loot_boxes,Mod Integration,Loot Boxes (3),"Crab Shack: each holds one random prize: cargo, weapons, an item, an officer or a ship.",8,-1,crabshack,special_item,cs_lootBox,3,,
+mod_loot_boxes,Mod Integration,Loot Boxes (3),"Crab Shack: each holds one random prize: cargo, weapons, an item, an officer or a ship.",20,2,crabshack,special_item,cs_lootBox,3,,
 mod_uaf_coins_small,Mod Integration,Confectionery Coins (1000),United Aurora Federation: money for the Keycard Exchange.,4,-1,uaf,uaf_coins,,1000,graphics/icons/keycards/uaf_arv_keycard_violet.png,
 mod_uaf_coins_large,Mod Integration,Confectionery Coins (5000),United Aurora Federation: money for the Keycard Exchange.,18,-1,uaf,uaf_coins,,5000,graphics/icons/keycards/uaf_arv_keycard_red.png,
 mod_tokens_small,Mod Integration,Gambling tokens (100),Gambling Den: tokens for its games.,3,-1,gambling_den,gambling_tokens,,100,graphics/icons/gambling_den_icon.png,
